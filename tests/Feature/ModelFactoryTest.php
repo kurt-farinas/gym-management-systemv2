@@ -1,0 +1,64 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Models\Announcement;
+use App\Models\Attendance;
+use App\Models\AuditLog;
+use App\Models\BodyProgressLog;
+use App\Models\ChatMessage;
+use App\Models\ChatThread;
+use App\Models\Equipment;
+use App\Models\EquipmentMaintenanceLog;
+use App\Models\Exercise;
+use App\Models\Expense;
+use App\Models\ExpenseCategory;
+use App\Models\Facility;
+use App\Models\Feedback;
+use App\Models\Meal;
+use App\Models\MealPlan;
+use App\Models\MealPlanItem;
+use App\Models\MembershipPayment;
+use App\Models\Product;
+use App\Models\Sale;
+use App\Models\SaleItem;
+use App\Models\TrainerBooking;
+use App\Models\User;
+use App\Models\UserSetting;
+use App\Models\WorkoutLog;
+use App\Models\WorkoutLogItem;
+use App\Models\WorkoutPlan;
+use App\Models\WorkoutPlanExercise;
+
+test('all model factories create valid database records', function () {
+    expect(User::factory()->create())->toBeInstanceOf(User::class);
+    expect(User::factory()->admin()->create())->toBeInstanceOf(User::class);
+    expect(User::factory()->trainer()->create())->toBeInstanceOf(User::class);
+    expect(User::factory()->client()->create())->toBeInstanceOf(User::class);
+    expect(UserSetting::factory()->create())->toBeInstanceOf(UserSetting::class);
+    expect(Attendance::factory()->create())->toBeInstanceOf(Attendance::class);
+    expect(MembershipPayment::factory()->create())->toBeInstanceOf(MembershipPayment::class);
+    expect(Product::factory()->create())->toBeInstanceOf(Product::class);
+    expect(Sale::factory()->create())->toBeInstanceOf(Sale::class);
+    expect(SaleItem::factory()->create())->toBeInstanceOf(SaleItem::class);
+    expect(ExpenseCategory::factory()->create())->toBeInstanceOf(ExpenseCategory::class);
+    expect(Expense::factory()->create())->toBeInstanceOf(Expense::class);
+    expect(Equipment::factory()->create())->toBeInstanceOf(Equipment::class);
+    expect(EquipmentMaintenanceLog::factory()->create())->toBeInstanceOf(EquipmentMaintenanceLog::class);
+    expect(Facility::factory()->create())->toBeInstanceOf(Facility::class);
+    expect(TrainerBooking::factory()->create())->toBeInstanceOf(TrainerBooking::class);
+    expect(Exercise::factory()->create())->toBeInstanceOf(Exercise::class);
+    expect(WorkoutPlan::factory()->create())->toBeInstanceOf(WorkoutPlan::class);
+    expect(WorkoutPlanExercise::factory()->create())->toBeInstanceOf(WorkoutPlanExercise::class);
+    expect(WorkoutLog::factory()->create())->toBeInstanceOf(WorkoutLog::class);
+    expect(WorkoutLogItem::factory()->create())->toBeInstanceOf(WorkoutLogItem::class);
+    expect(Meal::factory()->create())->toBeInstanceOf(Meal::class);
+    expect(MealPlan::factory()->create())->toBeInstanceOf(MealPlan::class);
+    expect(MealPlanItem::factory()->create())->toBeInstanceOf(MealPlanItem::class);
+    expect(BodyProgressLog::factory()->create())->toBeInstanceOf(BodyProgressLog::class);
+    expect(ChatThread::factory()->create())->toBeInstanceOf(ChatThread::class);
+    expect(ChatMessage::factory()->create())->toBeInstanceOf(ChatMessage::class);
+    expect(AuditLog::factory()->create())->toBeInstanceOf(AuditLog::class);
+    expect(Announcement::factory()->create())->toBeInstanceOf(Announcement::class);
+    expect(Feedback::factory()->create())->toBeInstanceOf(Feedback::class);
+});

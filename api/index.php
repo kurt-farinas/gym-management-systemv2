@@ -46,12 +46,12 @@ $_SERVER['SERVER_PORT'] = 443;
 $_SERVER['HTTP_X_FORWARDED_PROTO'] = 'https';
 
 putenv('APP_MAINTENANCE_DRIVER=file');
-putenv('SESSION_DRIVER=' . (getenv('SESSION_DRIVER') ?: 'cookie'));
+putenv('SESSION_DRIVER=' . (getenv('SESSION_DRIVER') ?: 'database'));
 putenv('CACHE_STORE=' . (getenv('CACHE_STORE') ?: 'array'));
 putenv('DB_CONNECTION=' . (getenv('DB_CONNECTION') ?: 'mysql'));
 
 $_ENV['APP_MAINTENANCE_DRIVER'] = 'file';
-$_ENV['SESSION_DRIVER'] = getenv('SESSION_DRIVER') ?: 'cookie';
+$_ENV['SESSION_DRIVER'] = getenv('SESSION_DRIVER') ?: 'database';
 $_ENV['CACHE_STORE'] = getenv('CACHE_STORE') ?: 'array';
 $_ENV['DB_CONNECTION'] = getenv('DB_CONNECTION') ?: 'mysql';
 $_ENV['APP_STORAGE'] = $storagePath;

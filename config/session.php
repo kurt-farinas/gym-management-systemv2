@@ -18,7 +18,7 @@ return [
     |
     */
 
-    'driver' => !empty(env('SESSION_DRIVER')) ? env('SESSION_DRIVER') : 'cookie',
+    'driver' => !empty(env('SESSION_DRIVER')) ? env('SESSION_DRIVER') : 'database',
 
     /*
     |--------------------------------------------------------------------------
@@ -169,7 +169,7 @@ return [
     |
     */
 
-    'secure' => env('SESSION_SECURE_COOKIE'),
+    'secure' => env('SESSION_SECURE_COOKIE', true),
 
     /*
     |--------------------------------------------------------------------------

@@ -36,7 +36,7 @@ if (getenv('APP_STORAGE') || getenv('VERCEL') || isset($_ENV['VERCEL']) || isset
 }
 
 $app->resolving('session', function ($sessionManager) {
-    $driver = !empty(env('SESSION_DRIVER')) ? env('SESSION_DRIVER') : 'cookie';
+    $driver = !empty(env('SESSION_DRIVER')) ? env('SESSION_DRIVER') : 'database';
     $sessionManager->setDefaultDriver($driver);
 });
 $app->resolving('cache', function ($cacheManager) {

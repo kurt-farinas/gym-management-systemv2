@@ -1,0 +1,1 @@
+import{j as s}from"./app-D1h6DJpP.js";function e({className:o="h-9 w-auto",...t}){return s.jsx("img",{src:"/images/boiyets-logo.png",alt:"Boiyets Fitness Gym Logo",className:`object-contain rounded-md ${o}`,...t})}export{e as A};

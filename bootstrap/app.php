@@ -33,6 +33,10 @@ if (getenv('APP_STORAGE') || getenv('VERCEL') || isset($_ENV['VERCEL']) || isset
     $app->useStoragePath(getenv('APP_STORAGE') ?: '/tmp/storage');
 }
 
+$app->resolving(\Illuminate\Foundation\MaintenanceModeManager::class, function ($manager) {
+    $driver = !empty(env('APP_MAINTENANCE_DRIVER')) ? env('APP_MAINTENANCE_DRIVER') : 'file';
+    $manager->setDefaultDriver($driver);
+});
 $app->resolving('session', function ($sessionManager) {
     $driver = !empty(env('SESSION_DRIVER')) ? env('SESSION_DRIVER') : 'cookie';
     $sessionManager->setDefaultDriver($driver);

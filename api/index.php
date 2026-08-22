@@ -41,15 +41,18 @@ putenv('APP_SERVICES_CACHE=' . $storagePath . '/bootstrap_cache/services.php');
 putenv('VIEW_COMPILED_PATH=' . $storagePath . '/framework/views');
 
 // Force driver defaults
+putenv('APP_MAINTENANCE_DRIVER=file');
 putenv('SESSION_DRIVER=' . (getenv('SESSION_DRIVER') ?: 'cookie'));
 putenv('CACHE_STORE=' . (getenv('CACHE_STORE') ?: 'array'));
 putenv('DB_CONNECTION=' . (getenv('DB_CONNECTION') ?: 'mysql'));
 
+$_ENV['APP_MAINTENANCE_DRIVER'] = 'file';
 $_ENV['SESSION_DRIVER'] = getenv('SESSION_DRIVER') ?: 'cookie';
 $_ENV['CACHE_STORE'] = getenv('CACHE_STORE') ?: 'array';
 $_ENV['DB_CONNECTION'] = getenv('DB_CONNECTION') ?: 'mysql';
 $_ENV['APP_STORAGE'] = $storagePath;
 
+$_SERVER['APP_MAINTENANCE_DRIVER'] = 'file';
 $_SERVER['SESSION_DRIVER'] = $_ENV['SESSION_DRIVER'];
 $_SERVER['CACHE_STORE'] = $_ENV['CACHE_STORE'];
 $_SERVER['DB_CONNECTION'] = $_ENV['DB_CONNECTION'];

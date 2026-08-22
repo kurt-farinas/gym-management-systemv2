@@ -18,11 +18,13 @@ register_shutdown_function(function () {
 // Ensure /tmp writable directories exist before Laravel boots
 $storagePath = '/tmp/storage';
 $directories = [
+    $storagePath,
     $storagePath . '/app/public',
     $storagePath . '/framework/cache/data',
     $storagePath . '/framework/sessions',
     $storagePath . '/framework/views',
     $storagePath . '/logs',
+    $storagePath . '/bootstrap_cache',
     '/tmp/views',
 ];
 
@@ -32,7 +34,15 @@ foreach ($directories as $directory) {
     }
 }
 
+// Redirect all Laravel writable and cache paths to /tmp
 putenv('APP_STORAGE=' . $storagePath);
+putenv('APP_CONFIG_CACHE=' . $storagePath . '/bootstrap_cache/config.php');
+putenv('APP_EVENTS_CACHE=' . $storagePath . '/bootstrap_cache/events.php');
+putenv('APP_PACKAGES_CACHE=' . $storagePath . '/bootstrap_cache/packages.php');
+putenv('APP_ROUTES_CACHE=' . $storagePath . '/bootstrap_cache/routes.php');
+putenv('APP_SERVICES_CACHE=' . $storagePath . '/bootstrap_cache/services.php');
+putenv('VIEW_COMPILED_PATH=' . $storagePath . '/framework/views');
+
 $_ENV['APP_STORAGE'] = $storagePath;
 $_SERVER['APP_STORAGE'] = $storagePath;
 

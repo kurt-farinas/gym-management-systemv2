@@ -55,10 +55,14 @@ class AnalyticsService
         $avgDuration = (int) round((float) ($query->whereNotNull('duration_minutes')->avg('duration_minutes') ?? 0));
 
         // Peak hour calculation
+        $hourExpression = DB::getDriverName() === 'sqlite'
+            ? "CAST(strftime('%H', checked_in_at) AS INTEGER)"
+            : 'HOUR(checked_in_at)';
+
         $hourlyRecords = Attendance::query()
             ->whereBetween('checked_in_at', [$start, $end])
-            ->select(DB::raw('HOUR(checked_in_at) as hour'), DB::raw('count(*) as count'))
-            ->groupBy('hour')
+            ->select(DB::raw($hourExpression . ' as hour'), DB::raw('count(*) as count'))
+            ->groupBy(DB::raw($hourExpression))
             ->orderByDesc('count')
             ->get();
 

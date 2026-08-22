@@ -33,14 +33,14 @@ if (getenv('APP_STORAGE') || getenv('VERCEL') || isset($_ENV['VERCEL']) || isset
     $app->useStoragePath(getenv('APP_STORAGE') ?: '/tmp/storage');
 }
 
-$app->booting(function () use ($app) {
-    $sessionDriver = env('SESSION_DRIVER') ?: 'cookie';
-    $cacheStore = env('CACHE_STORE') ?: 'array';
-    $dbConnection = env('DB_CONNECTION') ?: 'mysql';
-
-    $app['config']->set('session.driver', $sessionDriver);
-    $app['config']->set('cache.default', $cacheStore);
-    $app['config']->set('database.default', $dbConnection);
+$app->resolving('session', function ($sessionManager) {
+    $sessionManager->setDefaultDriver(env('SESSION_DRIVER') ?: 'cookie');
+});
+$app->resolving('cache', function ($cacheManager) {
+    $cacheManager->setDefaultDriver(env('CACHE_STORE') ?: 'array');
+});
+$app->resolving('db', function ($dbManager) {
+    $dbManager->setDefaultConnection(env('DB_CONNECTION') ?: 'mysql');
 });
 
 return $app;

@@ -1,5 +1,20 @@
 <?php
 
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
+
+register_shutdown_function(function () {
+    $error = error_get_last();
+    if ($error !== null && in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR])) {
+        http_response_code(500);
+        header('Content-Type: text/plain');
+        echo "PHP FATAL ERROR:\n";
+        echo $error['message'] . "\n";
+        echo "in " . $error['file'] . " on line " . $error['line'] . "\n";
+    }
+});
+
 // Ensure /tmp writable directories exist before Laravel boots
 $storagePath = '/tmp/storage';
 $directories = [
@@ -21,5 +36,13 @@ putenv('APP_STORAGE=' . $storagePath);
 $_ENV['APP_STORAGE'] = $storagePath;
 $_SERVER['APP_STORAGE'] = $storagePath;
 
-// Forward request to public/index.php
-require __DIR__ . '/../public/index.php';
+try {
+    require __DIR__ . '/../public/index.php';
+} catch (\Throwable $e) {
+    http_response_code(500);
+    header('Content-Type: text/plain');
+    echo "LARAVEL EXCEPTION:\n";
+    echo $e->getMessage() . "\n";
+    echo $e->getFile() . ":" . $e->getLine() . "\n\n";
+    echo $e->getTraceAsString();
+}

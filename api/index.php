@@ -50,6 +50,13 @@ putenv('SESSION_DRIVER=' . (getenv('SESSION_DRIVER') ?: 'database'));
 putenv('CACHE_STORE=' . (getenv('CACHE_STORE') ?: 'array'));
 putenv('DB_CONNECTION=' . (getenv('DB_CONNECTION') ?: 'mysql'));
 
+$sslCa = getenv('MYSQL_ATTR_SSL_CA') ?: (file_exists('/etc/pki/tls/certs/ca-bundle.crt') ? '/etc/pki/tls/certs/ca-bundle.crt' : (file_exists('/etc/ssl/certs/ca-certificates.crt') ? '/etc/ssl/certs/ca-certificates.crt' : null));
+if ($sslCa) {
+    putenv('MYSQL_ATTR_SSL_CA=' . $sslCa);
+    $_ENV['MYSQL_ATTR_SSL_CA'] = $sslCa;
+    $_SERVER['MYSQL_ATTR_SSL_CA'] = $sslCa;
+}
+
 $_ENV['APP_MAINTENANCE_DRIVER'] = 'file';
 $_ENV['SESSION_DRIVER'] = getenv('SESSION_DRIVER') ?: 'database';
 $_ENV['CACHE_STORE'] = getenv('CACHE_STORE') ?: 'array';

@@ -1,7 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head } from '@inertiajs/react';
 
-export default function Workouts({ workoutPlans, mealPlans }) {
+export default function Workouts({ workoutPlans = [], mealPlans = [] }) {
     return (
         <AuthenticatedLayout
             header={
@@ -80,7 +80,7 @@ export default function Workouts({ workoutPlans, mealPlans }) {
                                             <div key={item.id} className="py-2.5 flex justify-between items-center">
                                                 <div>
                                                     <span className="font-semibold text-zinc-200 block">{item.meal?.name}</span>
-                                                    <span className="text-[11px] text-zinc-500 capitalize">{item.day_of_week} • {item.meal_time.replace('_', ' ')}</span>
+                                                    <span className="text-[11px] text-zinc-500 capitalize">{item.day_of_week} • {item.meal_time?.replace('_', ' ') ?? 'any time'}</span>
                                                 </div>
                                                 <span className="text-emerald-400 font-bold font-mono">×{item.portion_multiplier} portion</span>
                                             </div>

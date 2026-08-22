@@ -33,6 +33,10 @@
       "dest": "/sw.js"
     },
     {
+      "src": "/api/(.*)",
+      "dest": "/api/index.php"
+    },
+    {
       "src": "/(.*)",
       "dest": "/api/index.php"
     }

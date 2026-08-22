@@ -43,6 +43,23 @@ putenv('APP_ROUTES_CACHE=' . $storagePath . '/bootstrap_cache/routes.php');
 putenv('APP_SERVICES_CACHE=' . $storagePath . '/bootstrap_cache/services.php');
 putenv('VIEW_COMPILED_PATH=' . $storagePath . '/framework/views');
 
+// Ensure essential defaults if not supplied
+if (empty(getenv('SESSION_DRIVER'))) {
+    putenv('SESSION_DRIVER=cookie');
+    $_ENV['SESSION_DRIVER'] = 'cookie';
+    $_SERVER['SESSION_DRIVER'] = 'cookie';
+}
+if (empty(getenv('CACHE_STORE'))) {
+    putenv('CACHE_STORE=array');
+    $_ENV['CACHE_STORE'] = 'array';
+    $_SERVER['CACHE_STORE'] = 'array';
+}
+if (empty(getenv('DB_CONNECTION'))) {
+    putenv('DB_CONNECTION=mysql');
+    $_ENV['DB_CONNECTION'] = 'mysql';
+    $_SERVER['DB_CONNECTION'] = 'mysql';
+}
+
 $_ENV['APP_STORAGE'] = $storagePath;
 $_SERVER['APP_STORAGE'] = $storagePath;
 

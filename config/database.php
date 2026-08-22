@@ -17,7 +17,7 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION') ?: 'mysql',
+    'default' => !empty(env('DB_CONNECTION')) ? env('DB_CONNECTION') : 'mysql',
 
     /*
     |--------------------------------------------------------------------------

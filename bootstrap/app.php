@@ -34,13 +34,16 @@ if (getenv('APP_STORAGE') || getenv('VERCEL') || isset($_ENV['VERCEL']) || isset
 }
 
 $app->resolving('session', function ($sessionManager) {
-    $sessionManager->setDefaultDriver(env('SESSION_DRIVER') ?: 'cookie');
+    $driver = !empty(env('SESSION_DRIVER')) ? env('SESSION_DRIVER') : 'cookie';
+    $sessionManager->setDefaultDriver($driver);
 });
 $app->resolving('cache', function ($cacheManager) {
-    $cacheManager->setDefaultDriver(env('CACHE_STORE') ?: 'array');
+    $store = !empty(env('CACHE_STORE')) ? env('CACHE_STORE') : 'array';
+    $cacheManager->setDefaultDriver($store);
 });
 $app->resolving('db', function ($dbManager) {
-    $dbManager->setDefaultConnection(env('DB_CONNECTION') ?: 'mysql');
+    $conn = !empty(env('DB_CONNECTION')) ? env('DB_CONNECTION') : 'mysql';
+    $dbManager->setDefaultConnection($conn);
 });
 
 return $app;

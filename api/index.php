@@ -40,7 +40,11 @@ putenv('APP_PACKAGES_CACHE=' . $storagePath . '/bootstrap_cache/packages.php');
 putenv('APP_SERVICES_CACHE=' . $storagePath . '/bootstrap_cache/services.php');
 putenv('VIEW_COMPILED_PATH=' . $storagePath . '/framework/views');
 
-// Force driver defaults
+// Force HTTPS and driver defaults for serverless environment
+$_SERVER['HTTPS'] = 'on';
+$_SERVER['SERVER_PORT'] = 443;
+$_SERVER['HTTP_X_FORWARDED_PROTO'] = 'https';
+
 putenv('APP_MAINTENANCE_DRIVER=file');
 putenv('SESSION_DRIVER=' . (getenv('SESSION_DRIVER') ?: 'cookie'));
 putenv('CACHE_STORE=' . (getenv('CACHE_STORE') ?: 'array'));

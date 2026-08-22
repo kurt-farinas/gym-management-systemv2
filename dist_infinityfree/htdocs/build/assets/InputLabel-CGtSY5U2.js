@@ -1,1 +1,0 @@
-import{j as m}from"./app-D1h6DJpP.js";function r({value:t,className:e="",children:n,...s}){return m.jsx("label",{...s,className:"block text-sm font-medium text-zinc-300 "+e,children:t||n})}export{r as I};

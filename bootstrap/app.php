@@ -33,4 +33,9 @@ if (getenv('APP_STORAGE') || getenv('VERCEL') || isset($_ENV['VERCEL']) || isset
     $app->useStoragePath(getenv('APP_STORAGE') ?: '/tmp/storage');
 }
 
+// Ensure session, cache, and database configurations always have valid non-empty drivers
+$app['config']->set('session.driver', env('SESSION_DRIVER') ?: 'cookie');
+$app['config']->set('cache.default', env('CACHE_STORE') ?: 'array');
+$app['config']->set('database.default', env('DB_CONNECTION') ?: 'mysql');
+
 return $app;
